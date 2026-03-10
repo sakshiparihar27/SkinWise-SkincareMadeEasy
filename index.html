@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkinWise – Personalized Skincare Routine Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="sw-header">
+      <div class="sw-container sw-header-inner">
+        <div class="sw-logo">
+          <span class="sw-logo-mark">SW</span>
+          <span class="sw-logo-text">SkinWise:Skincare Made Easy </span>
+        </div>
+        <nav class="sw-nav">
+          <a href="#quiz">Quiz</a>
+          <a href="#ingredients">Ingredients</a>
+          <a href="#tips">Skincare Tips</a>
+          <a href="#about">About</a>
+        </nav>
+        <button id="themeToggle" class="sw-icon-button" aria-label="Toggle dark mode">
+          <span class="sw-icon-button-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Home / Hero Section -->
+      <section class="sw-hero" id="home">
+        <div class="sw-container sw-hero-grid">
+          <div class="sw-hero-text">
+            <h1>Personalized Skincare Routine Generator</h1>
+            <p>
+              SkinWise helps you build a simple, effective skincare routine based on
+              your unique skin type, concerns, and sensitivity level. No brands,
+              just ingredient-based guidance.
+            </p>
+            <div class="sw-hero-actions">
+              <button id="startQuizBtn" class="sw-primary-btn">
+                Start Skin Quiz
+              </button>
+              <button id="viewSavedBtn" class="sw-secondary-btn" hidden>
+                View Saved Routine
+              </button>
+            </div>
+            <p class="sw-hero-note">
+              Your routine can be safely saved in your browser so you can revisit it
+              anytime.
+            </p>
+          </div>
+          <div class="sw-hero-card">
+            <div class="sw-hero-card-inner">
+              <h2>Glow with confidence</h2>
+              <p>
+                Answer a few quick questions and get a morning and night routine
+                tailored to your skin’s needs.
+              </p>
+              <ul class="sw-hero-list">
+                <li>Ingredient-focused recommendations</li>
+        
+                
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skin Quiz Section -->
+      <section id="quiz" class="sw-section">
+        <div class="sw-container">
+          <div class="sw-section-header">
+            <h2>Skin Quiz</h2>
+            <p>
+              Tell SkinWise a bit about your skin so we can craft a gentle, effective
+              routine for you.
+            </p>
+          </div>
+
+          <div class="sw-card sw-quiz-card" id="quizCard">
+            <form id="skinQuizForm" class="sw-form">
+              <div class="sw-form-grid">
+                <div class="sw-form-group">
+                  <label for="skinType">Skin Type</label>
+                  <select id="skinType" required>
+                    <option value="" disabled selected>Select your skin type</option>
+                    <option value="oily">Oily</option>
+                    <option value="dry">Dry</option>
+                    <option value="combination">Combination</option>
+                    <option value="normal">Normal</option>
+                    <option value="sensitive">Sensitive</option>
+                  </select>
+                </div>
+
+                <div class="sw-form-group">
+                  <label for="skinConcern">Primary Skin Concern</label>
+                  <select id="skinConcern" required>
+                    <option value="" disabled selected>Select your main concern</option>
+                    <option value="acne">Acne</option>
+                    <option value="pigmentation">Pigmentation</option>
+                    <option value="dullness">Dullness</option>
+                    <option value="aging">Aging</option>
+                    <option value="pores">Large Pores</option>
+                  </select>
+                </div>
+
+                <div class="sw-form-group">
+                  <label for="sensitivity">Sensitivity Level</label>
+                  <select id="sensitivity" required>
+                    <option value="" disabled selected>How reactive is your skin?</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+
+                <div class="sw-form-group">
+                  <label for="ageGroup">Age Group</label>
+                  <select id="ageGroup" required>
+                    <option value="" disabled selected>Select your age range</option>
+                    <option value="under20">Under 20</option>
+                    <option value="20-30">20–30</option>
+                    <option value="30-40">30–40</option>
+                    <option value="40plus">40+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="sw-form-actions">
+                <button type="submit" class="sw-primary-btn">
+                  Generate Routine
+                </button>
+                <button type="reset" class="sw-text-btn" id="resetQuizBtn">
+                  Clear selections
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Results Card -->
+          <div class="sw-card sw-results-card sw-hidden" id="resultsCard">
+            <div class="sw-results-header">
+              <h2>Your Personalized Routine</h2>
+              <p id="resultsSummary"></p>
+            </div>
+            <div class="sw-results-grid">
+              <div>
+                <h3>Morning Routine</h3>
+                <ul id="morningRoutineList" class="sw-routine-list"></ul>
+              </div>
+              <div>
+                <h3>Night Routine</h3>
+                <ul id="nightRoutineList" class="sw-routine-list"></ul>
+              </div>
+            </div>
+            <div class="sw-results-footer">
+              <button id="saveRoutineBtn" class="sw-primary-btn">
+                Save My Routine
+              </button>
+              <button id="editAnswersBtn" class="sw-secondary-btn">
+                Edit Answers
+              </button>
+              <span id="saveStatus" class="sw-save-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ingredient Information Section -->
+      <section id="ingredients" class="sw-section sw-section-alt">
+        <div class="sw-container">
+          <div class="sw-section-header">
+            <h2>Why These Ingredients?</h2>
+            <p>
+              SkinWise focuses on well-studied, widely used skincare ingredients.
+              Here’s why they often show up in your recommendations.
+            </p>
+          </div>
+          <div class="sw-card-grid">
+            <article class="sw-card sw-ingredient-card">
+              <h3>Niacinamide</h3>
+              <p>
+                Helps balance oil production, support the skin barrier, and improve
+                the look of enlarged pores and uneven tone. Typically gentle for most
+                skin types.
+              </p>
+            </article>
+            <article class="sw-card sw-ingredient-card">
+              <h3>Salicylic Acid</h3>
+              <p>
+                An oil-soluble exfoliating acid that can clean inside pores, making
+                it useful for acne-prone and congested skin when used thoughtfully.
+              </p>
+            </article>
+            <article class="sw-card sw-ingredient-card">
+              <h3>Hyaluronic Acid</h3>
+              <p>
+                A humectant that attracts water to the skin, helping it feel plump
+                and hydrated when layered under moisturizers.
+              </p>
+            </article>
+            <article class="sw-card sw-ingredient-card">
+              <h3>Retinol</h3>
+              <p>
+                A vitamin A derivative that can help with texture, fine lines, and
+                uneven tone over time. Best introduced slowly, especially for
+                sensitive skin.
+              </p>
+            </article>
+            <article class="sw-card sw-ingredient-card">
+              <h3>Vitamin C</h3>
+              <p>
+                An antioxidant that can support brightness and help defend against
+                environmental stressors. Often used in the morning under sunscreen.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skincare Tips Section -->
+      <section id="tips" class="sw-section">
+        <div class="sw-container">
+          <div class="sw-section-header">
+            <h2>Gentle Skincare Tips</h2>
+            <p>
+              Great routines are consistent, simple, and kind to your skin. Keep
+              these principles in mind as you explore products.
+            </p>
+          </div>
+          <div class="sw-card sw-tips-card">
+            <ul class="sw-tips-list">
+              <li>Always wear sunscreen during the day, even when it’s cloudy.</li>
+              <li>
+                Patch test new products on a small area first, especially if your
+                skin is sensitive.
+              </li>
+              <li>
+                Introduce one new product at a time so you can understand how your
+                skin reacts.
+              </li>
+              <li>
+                Keep routines simple—cleanse, treat, moisturize, and protect are
+                usually enough.
+              </li>
+              <li>
+                Avoid harsh scrubs and over-exfoliating; more exfoliation does not
+                always mean better results.
+              </li>
+              <li>
+                If you have persistent or severe skin issues, consider speaking with
+                a dermatologist or qualified skincare professional.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="sw-section sw-section-alt">
+        <div class="sw-container">
+          <div class="sw-card sw-about-card">
+            <h2>About SkinWise</h2>
+            <p>
+              SkinWise is a browser-based skincare recommendation tool built using
+              HTML, CSS, and vanilla JavaScript. It creates simple ingredient-focused
+              morning and night routines based on your inputs.
+            </p>
+            <p>
+              The guidance provided here is general and educational. It does not
+              replace professional medical advice, diagnosis, or treatment. Always
+              listen to your skin, patch test new products, and consult a
+              professional for specific concerns.
+            </p>
+            <p>
+              Your routine is stored locally in your browser only when you choose to
+              save it, and you can clear it at any time from your browser storage
+              settings.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sw-footer">
+      <div class="sw-container sw-footer-inner">
+        <span>© <span id="yearSpan"></span> SkinWise. For educational use only.</span>
+        <button id="clearSavedBtn" class="sw-text-btn">
+          Clear saved routine
+        </button>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
